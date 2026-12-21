@@ -116,7 +116,7 @@ jobs:
           case "${{ runner.os }}" in
             macOS)
               if [[ -n "$APPLE_CERTIFICATE_P12" ]]; then
-                ../../scripts/sign-macos.sh tinier-todo.app ../../dist/Tinier-Todo-macOS-universal.zip
+                ../../scripts/sign-macos.sh tinier-todo.app ../../dist/Tinier-Todo-macOS-universal.zip ../../dist/Tinier-Todo-macOS-universal.dmg
               else
                 echo "::notice::Apple signing secrets not set; making an ad-hoc signed build."
                 # Ad-hoc signature so Apple silicon will launch the unsigned app.
