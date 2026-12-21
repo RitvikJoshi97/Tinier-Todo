@@ -33,6 +33,10 @@ jobs:
             os: ubuntu-24.04
             platform: linux/amd64
     runs-on: ${{ matrix.os }}
+    # The Apple signing secrets live in the "release" environment, which only
+    # master and version tags may use. Every other build (branches, pull
+    # requests, other platforms) runs without them and is ad-hoc signed.
+    environment: ${{ (matrix.name == 'macOS' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v'))) && 'release' || '' }}
     defaults:
       run:
         shell: bash
