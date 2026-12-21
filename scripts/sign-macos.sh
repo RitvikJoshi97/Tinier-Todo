@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Signs, notarizes and staples the macOS app, then zips it.
 #
-#   scripts/sign-macos.sh build/bin/tinier-todo.app dist/Tinier-Todo-macOS-universal.zip
+#   scripts/sign-macos.sh build/bin/tinier-todo.app dist/Tinier-Todo-macOS-universal.zip [dist/Tinier-Todo-macOS-universal.dmg]
+#
+# The zip is always made. The third argument also makes a signed, notarized
+# disk image with the app and an Applications shortcut.
 #
 # Needs these environment variables (GitHub Actions secrets):
 #   APPLE_CERTIFICATE_P12       base64 of your "Developer ID Application" certificate (.p12)
@@ -13,6 +16,7 @@ set -euo pipefail
 
 APP="$1"
 OUT="$2"
+DMG="${3:-}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TMP="${RUNNER_TEMP:-$(mktemp -d)}"
 
@@ -71,3 +75,34 @@ spctl --assess --type execute --verbose "$APP"
 rm -f "$OUT"
 ditto -c -k --keepParent "$APP" "$OUT"
 echo "Signed and notarized: $OUT"
+
+if [[ -n "$DMG" ]]; then
+  # A disk image to drag the app from: the app plus a shortcut to /Applications.
+  STAGE="$TMP/dmg-stage"
+  rm -rf "$STAGE"
+  mkdir -p "$STAGE"
+  cp -R "$APP" "$STAGE/"
+  ln -s /Applications "$STAGE/Applications"
+  rm -f "$DMG"
+  hdiutil create -volname "Tinier Todo" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov "$DMG" >/dev/null
+  rm -rf "$STAGE"
+
+  codesign --force --timestamp --keychain "$KEYCHAIN" --sign "$IDENTITY" "$DMG"
+  codesign --verify --verbose=2 "$DMG"
+
+  echo "Submitting the disk image for notarization…"
+  RESULT="$(xcrun notarytool submit "$DMG" \
+    --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" \
+    --wait --output-format json)"
+  echo "$RESULT"
+  STATUS="$(echo "$RESULT" | /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin).get("status",""))')"
+  if [[ "$STATUS" != "Accepted" ]]; then
+    SUBMISSION="$(echo "$RESULT" | /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin).get("id",""))')"
+    echo "Disk image notarization failed ($STATUS). Apple's log:" >&2
+    xcrun notarytool log "$SUBMISSION" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" >&2 || true
+    exit 1
+  fi
+  xcrun stapler staple "$DMG"
+  spctl --assess --type open --context context:primary-signature --verbose "$DMG"
+  echo "Signed and notarized: $DMG"
+fi

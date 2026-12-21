@@ -23,14 +23,15 @@ Get the latest build from the [Releases page](../../releases/latest).
 
 | Platform | File |
 |---|---|
-| macOS (Apple silicon and Intel) | `Tinier-Todo-macOS-universal.zip` |
+| macOS (Apple silicon and Intel) | `Tinier-Todo-macOS-universal.dmg` (or `.zip`) |
 | Windows 10/11 | `Tinier-Todo-Windows-x64-setup.exe` (installer) or `-portable.zip` |
 | Linux x64 | `Tinier-Todo-Linux-x64.tar.gz` |
 
-The builds are not code-signed yet, so your OS will warn you the first time:
+The macOS build is signed and notarized by Apple, so it opens without a warning. The Windows build
+isn't code-signed yet, so Windows warns you the first time:
 
-- **macOS:** unzip, move **tinier-todo.app** to Applications, then right-click it and choose **Open**.
-  If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/tinier-todo.app`.
+- **macOS:** open the disk image and drag **tinier-todo** to Applications. (With the `.zip`: unzip it
+  and move **tinier-todo.app** to Applications.)
 - **Windows:** on the SmartScreen prompt, click **More info**, then **Run anyway**.
 - **Linux:** needs GTK 3 and WebKitGTK 4.1 (`sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0` on
   Ubuntu/Debian). Extract the archive, then run `./tinier-todo`.
