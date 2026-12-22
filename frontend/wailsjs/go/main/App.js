@@ -6,6 +6,10 @@ export function AddComment(arg1, arg2, arg3) {
   return window['go']['main']['App']['AddComment'](arg1, arg2, arg3);
 }
 
+export function CheckForUpdate() {
+  return window['go']['main']['App']['CheckForUpdate']();
+}
+
 export function CreateBoard(arg1, arg2) {
   return window['go']['main']['App']['CreateBoard'](arg1, arg2);
 }
@@ -54,8 +58,16 @@ export function GetSettings() {
   return window['go']['main']['App']['GetSettings']();
 }
 
+export function GetUpdateStatus() {
+  return window['go']['main']['App']['GetUpdateStatus']();
+}
+
 export function GetVersion() {
   return window['go']['main']['App']['GetVersion']();
+}
+
+export function InstallUpdate() {
+  return window['go']['main']['App']['InstallUpdate']();
 }
 
 export function ListDraftKeys() {
@@ -76,6 +88,10 @@ export function MoveTicket(arg1, arg2, arg3) {
 
 export function MoveTicketToBoard(arg1, arg2, arg3) {
   return window['go']['main']['App']['MoveTicketToBoard'](arg1, arg2, arg3);
+}
+
+export function OpenUpdatePage() {
+  return window['go']['main']['App']['OpenUpdatePage']();
 }
 
 export function PlaceTicket(arg1, arg2, arg3, arg4) {
@@ -120,6 +136,18 @@ export function SetActiveBoard(arg1) {
 
 export function SetBoardColumns(arg1, arg2) {
   return window['go']['main']['App']['SetBoardColumns'](arg1, arg2);
+}
+
+export function SetUpdateChecks(arg1) {
+  return window['go']['main']['App']['SetUpdateChecks'](arg1);
+}
+
+export function SkipUpdate() {
+  return window['go']['main']['App']['SkipUpdate']();
+}
+
+export function SnoozeUpdate(arg1) {
+  return window['go']['main']['App']['SnoozeUpdate'](arg1);
 }
 
 export function UpdateMCPSettings(arg1, arg2) {

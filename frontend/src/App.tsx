@@ -62,6 +62,8 @@ import {
   ToastMessage,
 } from "./components/dialogs";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
+import { UpdateBanner } from "./updates/UpdateBanner";
+import { useUpdates } from "./updates/useUpdates";
 
 type BoardDialog = { kind: "new" } | { kind: "rename"; board: Board } | { kind: "columns"; board: Board } | null;
 type Panel = "deleted" | "mcp" | "help" | "about" | "settings" | "boards" | null;
@@ -152,6 +154,11 @@ function App() {
     const timer = window.setTimeout(() => setToast(null), 4500);
     return () => window.clearTimeout(timer);
   }, [toast]);
+
+  // ---------- updates ----------
+  const updates = useUpdates(showToast);
+  const checkNowRef = useRef(updates.checkNow);
+  checkNowRef.current = updates.checkNow;
 
   // ---------- theme ----------
   useEffect(() => {
@@ -845,6 +852,7 @@ function App() {
       EventsOn("switchBoard", (id: string) => void switchBoard(id)),
       EventsOn("openKeyboardShortcuts", () => setPanel("help")),
       EventsOn("openAbout", () => setPanel("about")),
+      EventsOn("checkForUpdates", () => void checkNowRef.current()),
       EventsOn("ticketsUpdated", () => void syncFromStorage()),
       EventsOn("toast", (data: { message: string; error?: boolean }) =>
         showToast(data.message, data.error ? "error" : "info"),
@@ -859,6 +867,7 @@ function App() {
 
   return (
     <div id="App">
+      <UpdateBanner updates={updates} />
       <Header
         boards={boards}
         activeBoardId={activeBoardId}

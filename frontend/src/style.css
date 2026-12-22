@@ -2164,3 +2164,136 @@ select:focus {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ---------- update banner ---------- */
+
+.update-banner {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--accent-soft);
+    color: var(--text);
+    font-size: 13px;
+}
+
+.update-banner-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.update-banner-text {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.update-banner-sub {
+    color: var(--text-2);
+}
+
+.update-banner-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.update-primary,
+.update-secondary {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+.update-primary {
+    border: none;
+    background-color: var(--accent);
+    color: var(--accent-text);
+}
+
+.update-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.update-secondary {
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.update-secondary:hover {
+    background-color: var(--surface-hover);
+}
+
+.update-link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--accent);
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.update-later {
+    position: relative;
+}
+
+.update-later-menu {
+    left: auto;
+    right: 0;
+    min-width: 210px;
+}
+
+.update-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 220px;
+    color: var(--text-2);
+}
+
+.update-progress-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background-color: var(--border);
+    overflow: hidden;
+}
+
+.update-progress-bar {
+    height: 100%;
+    border-radius: 3px;
+    background-color: var(--accent);
+    transition: width 0.2s ease;
+}
+
+.update-banner-note {
+    margin-top: 4px;
+    color: var(--text-2);
+}
+
+.update-banner-error {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+    color: var(--danger);
+}
+
+.update-notes {
+    max-height: 180px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+}

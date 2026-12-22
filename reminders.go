@@ -22,10 +22,14 @@ type ReminderSettings struct {
 
 type Settings struct {
 	Reminders ReminderSettings `json:"reminders"`
+	Updates   UpdateSettings   `json:"updates"`
 }
 
 func defaultSettings() Settings {
-	return Settings{Reminders: ReminderSettings{Enabled: true, Hour: 9}}
+	return Settings{
+		Reminders: ReminderSettings{Enabled: true, Hour: 9},
+		Updates:   UpdateSettings{Enabled: true},
+	}
 }
 
 func (s *Store) settingsPath() string    { return filepath.Join(s.dir, "settings.json") }
@@ -225,8 +229,15 @@ func (a *App) GetSettings() (Settings, error) {
 	return a.store.Settings()
 }
 
+// SaveSettings saves the reminder settings. The update choices have their own
+// methods (see updater.go), so whatever the UI sends for them is ignored.
 func (a *App) SaveSettings(settings Settings) (Settings, error) {
-	saved, err := a.store.SaveSettings(settings)
+	current, err := a.store.Settings()
+	if err != nil {
+		return current, err
+	}
+	current.Reminders = settings.Reminders
+	saved, err := a.store.SaveSettings(current)
 	if err == nil {
 		go a.checkReminders(time.Now())
 	}

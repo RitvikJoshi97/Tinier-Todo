@@ -14,6 +14,7 @@ import { Modal } from "./Modal";
 import { altLabel, deleteLabel, isMac, modLabel } from "../lib/platform";
 import { DeletedTicket } from "../lib/tickets";
 import { errorMessage } from "../voice/useVoiceInput";
+import { UpdatesSection } from "../updates/UpdatesSection";
 
 // ---------- deleted tickets ----------
 
@@ -367,6 +368,7 @@ export function SettingsModal({ onClose }: { onClose: () => void }) {
 
         {feedback && <div className="mcp-feedback">{feedback}</div>}
       </div>
+      <UpdatesSection />
       <PrivacySection />
     </Modal>
   );

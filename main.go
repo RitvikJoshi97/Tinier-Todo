@@ -93,6 +93,8 @@ func (a *App) buildMenu() *menu.Menu {
 	toolsMenu.AddText("Settings…", nil, emit("openSettings"))
 	toolsMenu.AddText("Deleted Tickets", nil, emit("openDeletedTickets"))
 	toolsMenu.AddText("MCP", nil, emit("openMCPSettings"))
+	toolsMenu.AddSeparator()
+	toolsMenu.AddText("Check for Updates…", nil, emit("checkForUpdates"))
 
 	if isMac {
 		appMenu.Append(menu.WindowMenu()) // Minimise (⌘M), Zoom, and the window list
