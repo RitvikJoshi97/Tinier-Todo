@@ -145,8 +145,27 @@ export namespace main {
 	        this.hour = source["hour"];
 	    }
 	}
+	export class UpdateSettings {
+	    enabled: boolean;
+	    skippedVersion: string;
+	    snoozedUntil: string;
+	    lastChecked: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new UpdateSettings(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.enabled = source["enabled"];
+	        this.skippedVersion = source["skippedVersion"];
+	        this.snoozedUntil = source["snoozedUntil"];
+	        this.lastChecked = source["lastChecked"];
+	    }
+	}
 	export class Settings {
 	    reminders: ReminderSettings;
+	    updates: UpdateSettings;
 	
 	    static createFrom(source: any = {}) {
 	        return new Settings(source);
@@ -155,6 +174,7 @@ export namespace main {
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.reminders = this.convertValues(source["reminders"], ReminderSettings);
+	        this.updates = this.convertValues(source["updates"], UpdateSettings);
 	    }
 	
 		convertValues(a: any, classs: any, asMap: boolean = false): any {
@@ -241,6 +261,43 @@ export namespace main {
 	        this.link = source["link"];
 	        this.deadline = source["deadline"];
 	        this.status = source["status"];
+	    }
+	}
+	
+	export class UpdateStatus {
+	    current: string;
+	    latest: string;
+	    available: boolean;
+	    show: boolean;
+	    notes: string;
+	    url: string;
+	    publishedAt: string;
+	    canInstall: boolean;
+	    reason: string;
+	    enabled: boolean;
+	    devBuild: boolean;
+	    lastChecked: string;
+	    error: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new UpdateStatus(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.current = source["current"];
+	        this.latest = source["latest"];
+	        this.available = source["available"];
+	        this.show = source["show"];
+	        this.notes = source["notes"];
+	        this.url = source["url"];
+	        this.publishedAt = source["publishedAt"];
+	        this.canInstall = source["canInstall"];
+	        this.reason = source["reason"];
+	        this.enabled = source["enabled"];
+	        this.devBuild = source["devBuild"];
+	        this.lastChecked = source["lastChecked"];
+	        this.error = source["error"];
 	    }
 	}
 

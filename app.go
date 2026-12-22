@@ -23,6 +23,8 @@ type App struct {
 	mcpMu       sync.Mutex
 	mcpHTTP     *mcpHTTPServer
 	mcpSettings MCPSettings
+
+	updater updaterState
 }
 
 // mcpHTTPServer groups the HTTP server and the two MCP transports it serves.
@@ -64,6 +66,7 @@ func (a *App) startup(ctx context.Context) {
 	a.initializeMCP()
 	a.startDataWatcher()
 	a.startReminders()
+	a.startUpdateChecks()
 }
 
 func (a *App) shutdown(ctx context.Context) {

@@ -67,6 +67,10 @@ isn't code-signed yet, so Windows warns you the first time:
 - **Import and export** (*File* menu): a board as Markdown or CSV, a JSON backup of every board, and
   tickets from a CSV file (e.g. from a spreadsheet). CSV files open correctly in Excel, and Excel's
   own CSV files import whatever their encoding or separator (`,` or `;`)
+- **Updates:** about once a day the app checks GitHub for a newer release and shows a banner. *Update
+  now* downloads it, checks it, and restarts into the new version; or choose *Later* (remind me
+  tomorrow or in a week), *Skip this version*, or *Stop checking*. *Tools → Check for Updates…* asks
+  right away, and *Tools → Settings* turns the daily check off (see *Privacy and security*)
 - **Native menus**, keyboard-first navigation, and the window remembers its size and position
 - **Local MCP server** so AI assistants can manage your tickets (see below)
 - **Plain JSON storage:** no account, no cloud, no database. Files are written atomically with a
@@ -157,7 +161,14 @@ Back up or sync that folder to keep your boards safe.
 
 ### Privacy and security
 
-- Nothing leaves your computer: there's no account, cloud sync or telemetry.
+- Your boards never leave your computer: there's no account, cloud sync or telemetry. The one thing
+  the app contacts is GitHub, about once a day, to ask whether a newer version exists: a single
+  request to the public releases page, with nothing about you or your boards in it. Turn it off in
+  *Tools → Settings → Check for updates*.
+- Updates are only downloaded from this project's GitHub releases, and installed only if the download
+  matches the checksum published with the release. On macOS the new app must also be signed by the
+  same developer as the one you're running and accepted by Gatekeeper. If a check fails, nothing is
+  changed.
 - The `.tinier-todo` folder and its files can only be opened by your user account. On macOS and
   Linux that's folders `700` and files `600` (earlier versions' files are fixed when the app
   starts); on Windows the folder is inside your user profile, which other standard users can't open.
@@ -235,6 +246,7 @@ until then SmartScreen shows a warning on first launch.
 ├── security.go             # private data folder, MCP token, link checks
 ├── diskencryption*.go      # is the disk encrypted? (FileVault, BitLocker, LUKS: one file per OS)
 ├── reminders.go            # deadline reminders and settings
+├── updater*.go             # update checks, and installing an update (one file per OS)
 ├── window.go               # remembering the window size and position
 ├── mcp.go                  # local MCP server
 ├── *_test.go               # Go tests
@@ -245,6 +257,7 @@ until then SmartScreen shows a warning on first launch.
 │   ├── hooks/              # keyboard shortcuts
 │   ├── boards/             # board switcher and board dialogs
 │   ├── ticketDetails/      # ticket details and comments
+│   ├── updates/            # update banner and Settings section
 │   ├── voice/              # voice input (Web Speech API)
 │   ├── drafts.ts           # draft autosave
 │   ├── test/               # test setup and the fake backend

@@ -4,6 +4,8 @@ import {main} from '../models';
 
 export function AddComment(arg1:string,arg2:number,arg3:string):Promise<main.Ticket>;
 
+export function CheckForUpdate():Promise<main.UpdateStatus>;
+
 export function CreateBoard(arg1:string,arg2:Array<main.Column>):Promise<main.Board>;
 
 export function CreateTicket(arg1:string,arg2:main.TicketFields):Promise<main.Ticket>;
@@ -28,7 +30,11 @@ export function GetMCPSettings():Promise<Record<string, any>>;
 
 export function GetSettings():Promise<main.Settings>;
 
+export function GetUpdateStatus():Promise<main.UpdateStatus>;
+
 export function GetVersion():Promise<string>;
+
+export function InstallUpdate():Promise<void>;
 
 export function ListDraftKeys():Promise<Array<string>>;
 
@@ -39,6 +45,8 @@ export function LoadTickets(arg1:string):Promise<Array<main.Ticket>>;
 export function MoveTicket(arg1:string,arg2:number,arg3:string):Promise<main.Ticket>;
 
 export function MoveTicketToBoard(arg1:string,arg2:number,arg3:string):Promise<main.Ticket>;
+
+export function OpenUpdatePage():Promise<void>;
 
 export function PlaceTicket(arg1:string,arg2:number,arg3:string,arg4:number):Promise<main.Ticket>;
 
@@ -61,6 +69,12 @@ export function SendTestReminder():Promise<void>;
 export function SetActiveBoard(arg1:string):Promise<void>;
 
 export function SetBoardColumns(arg1:string,arg2:Array<main.Column>):Promise<main.Board>;
+
+export function SetUpdateChecks(arg1:boolean):Promise<main.UpdateStatus>;
+
+export function SkipUpdate():Promise<main.UpdateStatus>;
+
+export function SnoozeUpdate(arg1:number):Promise<main.UpdateStatus>;
 
 export function UpdateMCPSettings(arg1:boolean,arg2:number):Promise<Record<string, any>>;
 

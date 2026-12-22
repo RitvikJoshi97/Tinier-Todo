@@ -44,6 +44,8 @@ export function resetBackend(seed?: { boards?: Board[]; tickets?: Record<string,
   }));
   state.activeBoardId = state.boards[0].id;
   mcp = { enabled: false, port: 3535, token: "fake-token-1" };
+  setUpdate();
+  updateCalls.length = 0;
   state.tickets = {};
   state.deleted = {};
   state.drafts = {};
@@ -245,3 +247,40 @@ export const GetSettings = async () => ({ reminders: { enabled: true, hour: 9 } 
 export const SaveSettings = async (settings: unknown) => settings;
 export const SendTestReminder = async () => undefined;
 export const RefreshMenu = async () => undefined;
+
+// Updates: tests set `updateState` to pretend a release exists.
+const noUpdate = {
+  current: "1.1.0", latest: "", available: false, show: false, notes: "", url: "", publishedAt: "",
+  canInstall: true, reason: "", enabled: true, devBuild: false, lastChecked: "", error: "",
+};
+export let updateState: Record<string, unknown> = { ...noUpdate };
+export const setUpdate = (patch: Record<string, unknown> = {}) => {
+  updateState = { ...noUpdate, ...patch };
+};
+export const updateCalls: string[] = [];
+export const GetUpdateStatus = async () => ({ ...updateState });
+export const CheckForUpdate = async () => {
+  updateCalls.push("check");
+  return { ...updateState };
+};
+export const SnoozeUpdate = async (days: number) => {
+  updateCalls.push(`snooze:${days}`);
+  updateState = { ...updateState, show: false };
+  return { ...updateState };
+};
+export const SkipUpdate = async () => {
+  updateCalls.push("skip");
+  updateState = { ...updateState, show: false };
+  return { ...updateState };
+};
+export const SetUpdateChecks = async (enabled: boolean) => {
+  updateCalls.push(`checks:${enabled}`);
+  updateState = { ...updateState, enabled, show: enabled && Boolean(updateState.available) };
+  return { ...updateState };
+};
+export const InstallUpdate = async () => {
+  updateCalls.push("install");
+};
+export const OpenUpdatePage = async () => {
+  updateCalls.push("open");
+};
