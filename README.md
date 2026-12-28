@@ -73,6 +73,9 @@ isn't code-signed yet, so Windows warns you the first time:
   right away, and *Tools → Settings* turns the daily check off (see *Privacy and security*)
 - **Native menus**, keyboard-first navigation, and the window remembers its size and position
 - **Local MCP server** so AI assistants can manage your tickets (see below)
+- **iPhone and iPad:** a companion app, not yet in the App Store, connects straight to your computer, paired by QR code, with
+  no account or server in between (*Tools → iPhone & iPad*, off until you turn it on; see
+  [the protocol](docs/companion-protocol.md))
 - **Plain JSON storage:** no account, no cloud, no database. Files are written atomically with a
   `.bak` copy, so a crash can't corrupt your board
 
@@ -161,8 +164,8 @@ Back up or sync that folder to keep your boards safe.
 
 ### Privacy and security
 
-- Your boards never leave your computer: there's no account, cloud sync or telemetry. The one thing
-  the app contacts is GitHub, about once a day, to ask whether a newer version exists: a single
+- Your boards go nowhere but your own devices: there's no account, cloud service or telemetry. The one
+  thing the app contacts is GitHub, about once a day, to ask whether a newer version exists: a single
   request to the public releases page, with nothing about you or your boards in it. Turn it off in
   *Tools → Settings → Check for updates*.
 - Updates are only downloaded from this project's GitHub releases, and installed only if the download
@@ -175,6 +178,8 @@ Back up or sync that folder to keep your boards safe.
 - The files aren't encrypted by the app. Turn on disk encryption (FileVault on macOS, BitLocker or
   Device encryption on Windows, LUKS on Linux) to protect them if your computer is lost or stolen.
   *Tools → Settings* shows whether it's on for the disk your boards are on.
+- The connection for the iPhone and iPad app is off until you turn it on, encrypted, and only for
+  devices you allow.
 - The MCP server is off until you turn it on, and needs its access token (see above).
 - Ticket text is never treated as HTML, and links only open if they're web (`http`/`https`) or
   `mailto:` links, so a ticket from an assistant, a CSV or a backup can't open files or other apps.
@@ -249,6 +254,7 @@ until then SmartScreen shows a warning on first launch.
 ├── updater*.go             # update checks, and installing an update (one file per OS)
 ├── window.go               # remembering the window size and position
 ├── mcp.go                  # local MCP server
+├── companion*.go           # the connection to the iPhone and iPad app: pairing and sync
 ├── *_test.go               # Go tests
 ├── frontend/src/
 │   ├── App.tsx             # app state and wiring
@@ -263,6 +269,7 @@ until then SmartScreen shows a warning on first launch.
 │   ├── test/               # test setup and the fake backend
 │   └── style.css           # styles and design tokens (light and dark)
 ├── scripts/sign-macos.sh   # macOS signing and notarization
+├── scripts/make-icons.py   # app icons, drawn from build/icon/*.svg
 ├── frontend/wailsjs/       # generated Go ↔ JS bindings
 ├── build/                  # icons, macOS plist, Windows installer config
 └── .github/workflows/      # cross-platform build and release

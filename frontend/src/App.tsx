@@ -61,12 +61,13 @@ import {
   Toast,
   ToastMessage,
 } from "./components/dialogs";
+import { CompanionModal } from "./companion/CompanionModal";
 import { useKeyboardShortcuts } from "./hooks/useKeyboardShortcuts";
 import { UpdateBanner } from "./updates/UpdateBanner";
 import { useUpdates } from "./updates/useUpdates";
 
 type BoardDialog = { kind: "new" } | { kind: "rename"; board: Board } | { kind: "columns"; board: Board } | null;
-type Panel = "deleted" | "mcp" | "help" | "about" | "settings" | "boards" | null;
+type Panel = "deleted" | "mcp" | "companion" | "help" | "about" | "settings" | "boards" | null;
 
 const THEME_KEY = "tinier-todo:theme";
 
@@ -844,6 +845,7 @@ function App() {
     const unsubscribers = [
       EventsOn("openDeletedTickets", () => setPanel("deleted")),
       EventsOn("openMCPSettings", () => setPanel("mcp")),
+      EventsOn("openCompanion", () => setPanel("companion")),
       EventsOn("openSettings", () => setPanel("settings")),
       EventsOn("openNewTicket", () => void openNewTicket()),
       EventsOn("openNewBoard", () => setBoardDialog({ kind: "new" })),
@@ -998,6 +1000,7 @@ function App() {
         />
       )}
       {panel === "mcp" && <MCPModal onClose={() => setPanel(null)} />}
+      {panel === "companion" && <CompanionModal onClose={() => setPanel(null)} />}
       {panel === "settings" && <SettingsModal onClose={() => setPanel(null)} />}
       {panel === "help" && <HelpModal onClose={() => setPanel(null)} />}
       {panel === "about" && <AboutModal version={appVersion} onClose={() => setPanel(null)} />}

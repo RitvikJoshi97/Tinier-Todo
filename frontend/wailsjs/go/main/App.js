@@ -6,6 +6,14 @@ export function AddComment(arg1, arg2, arg3) {
   return window['go']['main']['App']['AddComment'](arg1, arg2, arg3);
 }
 
+export function AnswerCompanionPairing(arg1, arg2) {
+  return window['go']['main']['App']['AnswerCompanionPairing'](arg1, arg2);
+}
+
+export function CancelCompanionPairing() {
+  return window['go']['main']['App']['CancelCompanionPairing']();
+}
+
 export function CheckForUpdate() {
   return window['go']['main']['App']['CheckForUpdate']();
 }
@@ -44,6 +52,10 @@ export function EditComment(arg1, arg2, arg3, arg4) {
 
 export function GetBoards() {
   return window['go']['main']['App']['GetBoards']();
+}
+
+export function GetCompanionStatus() {
+  return window['go']['main']['App']['GetCompanionStatus']();
 }
 
 export function GetDraft(arg1) {
@@ -118,6 +130,10 @@ export function RestoreTicket(arg1, arg2) {
   return window['go']['main']['App']['RestoreTicket'](arg1, arg2);
 }
 
+export function RevokeCompanionDevice(arg1) {
+  return window['go']['main']['App']['RevokeCompanionDevice'](arg1);
+}
+
 export function SaveDraft(arg1, arg2) {
   return window['go']['main']['App']['SaveDraft'](arg1, arg2);
 }
@@ -138,6 +154,10 @@ export function SetBoardColumns(arg1, arg2) {
   return window['go']['main']['App']['SetBoardColumns'](arg1, arg2);
 }
 
+export function SetCompanionEnabled(arg1, arg2) {
+  return window['go']['main']['App']['SetCompanionEnabled'](arg1, arg2);
+}
+
 export function SetUpdateChecks(arg1) {
   return window['go']['main']['App']['SetUpdateChecks'](arg1);
 }
@@ -148,6 +168,10 @@ export function SkipUpdate() {
 
 export function SnoozeUpdate(arg1) {
   return window['go']['main']['App']['SnoozeUpdate'](arg1);
+}
+
+export function StartCompanionPairing() {
+  return window['go']['main']['App']['StartCompanionPairing']();
 }
 
 export function UpdateMCPSettings(arg1, arg2) {

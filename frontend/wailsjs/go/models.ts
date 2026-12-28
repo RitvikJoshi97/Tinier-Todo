@@ -21,6 +21,7 @@ export namespace main {
 	    name: string;
 	    createdAt: string;
 	    columns: Column[];
+	    origin?: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new Board(source);
@@ -32,6 +33,7 @@ export namespace main {
 	        this.name = source["name"];
 	        this.createdAt = source["createdAt"];
 	        this.columns = this.convertValues(source["columns"], Column);
+	        this.origin = source["origin"];
 	    }
 	
 		convertValues(a: any, classs: any, asMap: boolean = false): any {
@@ -90,6 +92,7 @@ export namespace main {
 	    text: string;
 	    timestamp: string;
 	    editedAt?: string;
+	    origin?: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new Comment(source);
@@ -101,7 +104,102 @@ export namespace main {
 	        this.text = source["text"];
 	        this.timestamp = source["timestamp"];
 	        this.editedAt = source["editedAt"];
+	        this.origin = source["origin"];
 	    }
+	}
+	export class CompanionDeviceInfo {
+	    id: string;
+	    name: string;
+	    createdAt: string;
+	    lastSeen: string;
+	    lastAway: string;
+	    expiresAt: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new CompanionDeviceInfo(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
+	        this.name = source["name"];
+	        this.createdAt = source["createdAt"];
+	        this.lastSeen = source["lastSeen"];
+	        this.lastAway = source["lastAway"];
+	        this.expiresAt = source["expiresAt"];
+	    }
+	}
+	export class CompanionPairing {
+	    image: string;
+	    link: string;
+	    expiresAt: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new CompanionPairing(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.image = source["image"];
+	        this.link = source["link"];
+	        this.expiresAt = source["expiresAt"];
+	    }
+	}
+	export class pairingRequest {
+	    id: string;
+	    deviceName: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new pairingRequest(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
+	        this.deviceName = source["deviceName"];
+	    }
+	}
+	export class CompanionStatus {
+	    enabled: boolean;
+	    running: boolean;
+	    port: number;
+	    error: string;
+	    devices: CompanionDeviceInfo[];
+	    pending?: pairingRequest;
+	    vpn: boolean;
+	
+	    static createFrom(source: any = {}) {
+	        return new CompanionStatus(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.enabled = source["enabled"];
+	        this.running = source["running"];
+	        this.port = source["port"];
+	        this.error = source["error"];
+	        this.devices = this.convertValues(source["devices"], CompanionDeviceInfo);
+	        this.pending = this.convertValues(source["pending"], pairingRequest);
+	        this.vpn = source["vpn"];
+	    }
+	
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
 	}
 	export class DiskEncryptionStatus {
 	    state: string;
@@ -205,6 +303,7 @@ export namespace main {
 	    status: string;
 	    comments: Comment[];
 	    deletedAt?: string;
+	    origin?: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new Ticket(source);
@@ -221,6 +320,7 @@ export namespace main {
 	        this.status = source["status"];
 	        this.comments = this.convertValues(source["comments"], Comment);
 	        this.deletedAt = source["deletedAt"];
+	        this.origin = source["origin"];
 	    }
 	
 		convertValues(a: any, classs: any, asMap: boolean = false): any {
