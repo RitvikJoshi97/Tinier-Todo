@@ -4,6 +4,10 @@ import {main} from '../models';
 
 export function AddComment(arg1:string,arg2:number,arg3:string):Promise<main.Ticket>;
 
+export function AnswerCompanionPairing(arg1:string,arg2:boolean):Promise<void>;
+
+export function CancelCompanionPairing():Promise<void>;
+
 export function CheckForUpdate():Promise<main.UpdateStatus>;
 
 export function CreateBoard(arg1:string,arg2:Array<main.Column>):Promise<main.Board>;
@@ -23,6 +27,8 @@ export function DiskEncryption():Promise<main.DiskEncryptionStatus>;
 export function EditComment(arg1:string,arg2:number,arg3:number,arg4:string):Promise<main.Ticket>;
 
 export function GetBoards():Promise<main.BoardsState>;
+
+export function GetCompanionStatus():Promise<main.CompanionStatus>;
 
 export function GetDraft(arg1:string):Promise<main.Draft>;
 
@@ -60,6 +66,8 @@ export function ReorderBoards(arg1:Array<string>):Promise<void>;
 
 export function RestoreTicket(arg1:string,arg2:number):Promise<main.Ticket>;
 
+export function RevokeCompanionDevice(arg1:string):Promise<main.CompanionStatus>;
+
 export function SaveDraft(arg1:string,arg2:Record<string, string>):Promise<void>;
 
 export function SaveSettings(arg1:main.Settings):Promise<main.Settings>;
@@ -70,11 +78,15 @@ export function SetActiveBoard(arg1:string):Promise<void>;
 
 export function SetBoardColumns(arg1:string,arg2:Array<main.Column>):Promise<main.Board>;
 
+export function SetCompanionEnabled(arg1:boolean,arg2:number):Promise<main.CompanionStatus>;
+
 export function SetUpdateChecks(arg1:boolean):Promise<main.UpdateStatus>;
 
 export function SkipUpdate():Promise<main.UpdateStatus>;
 
 export function SnoozeUpdate(arg1:number):Promise<main.UpdateStatus>;
+
+export function StartCompanionPairing():Promise<main.CompanionPairing>;
 
 export function UpdateMCPSettings(arg1:boolean,arg2:number):Promise<Record<string, any>>;
 

@@ -308,33 +308,16 @@ button:disabled {
     min-width: 0;
 }
 
+.app-mark {
+  flex: none;
+}
+
 .header h1 {
     font-size: 15px;
     font-weight: 650;
     letter-spacing: -0.01em;
     white-space: nowrap;
 }
-
-.app-mark {
-    display: flex;
-    gap: 2px;
-    align-items: flex-end;
-    width: 20px;
-    height: 18px;
-    padding: 3px;
-    border-radius: 5px;
-    background-color: var(--accent);
-}
-
-.app-mark span {
-    flex: 1;
-    border-radius: 1.5px;
-    background-color: rgba(255, 255, 255, 0.9);
-}
-
-.app-mark span:nth-child(1) { height: 100%; }
-.app-mark span:nth-child(2) { height: 65%; }
-.app-mark span:nth-child(3) { height: 40%; }
 
 .header-divider {
     color: var(--border-strong);
@@ -2297,3 +2280,13 @@ select:focus {
     border-radius: var(--radius);
     background-color: var(--surface);
 }
+
+/* iPhone & iPad pairing */
+.companion-pairing { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+/* Stays black on white in dark mode, so cameras can read it. */
+.companion-pairing img { background: #fff; border-radius: 8px; padding: 4px; }
+.companion-devices { list-style: none; margin: 6px 0 0; padding: 0; }
+.companion-devices li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; }
+.companion-steps { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+
+.companion-failed input { width: 90px; }

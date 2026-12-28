@@ -93,6 +93,7 @@ func (a *App) buildMenu() *menu.Menu {
 	toolsMenu.AddText("Settings…", nil, emit("openSettings"))
 	toolsMenu.AddText("Deleted Tickets", nil, emit("openDeletedTickets"))
 	toolsMenu.AddText("MCP", nil, emit("openMCPSettings"))
+	toolsMenu.AddText("iPhone & iPad", nil, emit("openCompanion"))
 	toolsMenu.AddSeparator()
 	toolsMenu.AddText("Check for Updates…", nil, emit("checkForUpdates"))
 

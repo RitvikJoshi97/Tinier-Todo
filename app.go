@@ -25,6 +25,8 @@ type App struct {
 	mcpSettings MCPSettings
 
 	updater updaterState
+
+	companion *companion
 }
 
 // mcpHTTPServer groups the HTTP server and the two MCP transports it serves.
@@ -64,6 +66,7 @@ func (a *App) startup(ctx context.Context) {
 	a.RefreshMenu()
 	a.restoreWindowPosition(loadWindowState())
 	a.initializeMCP()
+	a.initializeCompanion()
 	a.startDataWatcher()
 	a.startReminders()
 	a.startUpdateChecks()
@@ -71,6 +74,9 @@ func (a *App) startup(ctx context.Context) {
 
 func (a *App) shutdown(ctx context.Context) {
 	_ = a.stopMCPServer()
+	if a.companion != nil {
+		a.companion.stop()
+	}
 }
 
 // startDataWatcher tells the UI to reload when any board file changes on

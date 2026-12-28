@@ -39,6 +39,9 @@ type Comment struct {
 	Text      string `json:"text"`
 	Timestamp string `json:"timestamp"`
 	EditedAt  string `json:"editedAt,omitempty"`
+	// Origin is the id of the phone's change that made it, so that change
+	// can't make it twice.
+	Origin string `json:"origin,omitempty"`
 }
 
 type Ticket struct {
@@ -51,6 +54,7 @@ type Ticket struct {
 	Status      string    `json:"status"`
 	Comments    []Comment `json:"comments"`
 	DeletedAt   string    `json:"deletedAt,omitempty"`
+	Origin      string    `json:"origin,omitempty"`
 }
 
 // TicketFields are the user-editable fields of a ticket.
@@ -78,6 +82,7 @@ type Board struct {
 	Name      string   `json:"name"`
 	CreatedAt string   `json:"createdAt"`
 	Columns   []Column `json:"columns"`
+	Origin    string   `json:"origin,omitempty"`
 }
 
 type BoardsState struct {
@@ -701,6 +706,16 @@ func (s *Store) CreateTicket(boardRef string, fields TicketFields) (Ticket, erro
 	if err != nil {
 		return Ticket{}, err
 	}
+	ticket, err := s.createTicket(boardID, fields, "")
+	if err == nil {
+		_ = s.deleteDraft(draftKey("new", boardID, 0))
+	}
+	return ticket, err
+}
+
+// createTicket adds a ticket with already validated fields, leaving drafts
+// alone. Callers hold s.mu.
+func (s *Store) createTicket(boardID string, fields TicketFields, origin string) (Ticket, error) {
 	columns, err := s.columnsFor(boardID)
 	if err != nil {
 		return Ticket{}, err
@@ -709,7 +724,7 @@ func (s *Store) CreateTicket(boardRef string, fields TicketFields) (Ticket, erro
 		return Ticket{}, err
 	}
 
-	ticket := Ticket{ID: s.nextID(), Comments: []Comment{}}
+	ticket := Ticket{ID: s.nextID(), Comments: []Comment{}, Origin: origin}
 	applyFields(&ticket, fields)
 	_, err = s.withTickets(boardID, func(tickets []Ticket) ([]Ticket, bool, error) {
 		return append(tickets, ticket), true, nil
@@ -717,7 +732,6 @@ func (s *Store) CreateTicket(boardRef string, fields TicketFields) (Ticket, erro
 	if err != nil {
 		return Ticket{}, err
 	}
-	_ = s.deleteDraft(draftKey("new", boardID, 0))
 	return ticket, nil
 }
 
@@ -937,7 +951,16 @@ func (s *Store) DeleteTicket(boardRef string, id int64) error {
 	if err != nil {
 		return err
 	}
+	if err := s.deleteTicket(boardID, id); err != nil {
+		return err
+	}
+	_ = s.deleteDraft(draftKey("edit", boardID, id))
+	_ = s.deleteDraft(draftKey("comment", boardID, id))
+	return nil
+}
 
+// deleteTicket is DeleteTicket without clearing drafts. Callers hold s.mu.
+func (s *Store) deleteTicket(boardID string, id int64) error {
 	tickets, err := readTickets(s.ticketsPath(boardID))
 	if err != nil {
 		return err
@@ -960,13 +983,7 @@ func (s *Store) DeleteTicket(boardRef string, id int64) error {
 	if err := writeTickets(s.deletedPath(boardID), append([]Ticket{removed}, deleted...)); err != nil {
 		return err
 	}
-	if err := writeTickets(s.ticketsPath(boardID), tickets); err != nil {
-		return err
-	}
-
-	_ = s.deleteDraft(draftKey("edit", boardID, id))
-	_ = s.deleteDraft(draftKey("comment", boardID, id))
-	return nil
+	return writeTickets(s.ticketsPath(boardID), tickets)
 }
 
 // RestoreTicket moves a ticket from the board's deleted list back onto the
@@ -1019,6 +1036,48 @@ func (s *Store) MoveTicketToBoard(fromRef string, id int64, toRef string) (Ticke
 	if err != nil {
 		return Ticket{}, err
 	}
+	moved, err := s.moveTicketToBoard(fromID, id, toRef)
+	if err != nil {
+		return Ticket{}, err
+	}
+	_ = s.deleteDraft(draftKey("edit", fromID, id))
+	_ = s.deleteDraft(draftKey("comment", fromID, id))
+	return moved, nil
+}
+
+// moveKeepingDrafts is MoveTicketToBoard for changes from a phone: what is being
+// typed on this computer goes with the ticket.
+func (s *Store) moveKeepingDrafts(fromRef string, id int64, toRef string) (Ticket, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	fromID, err := s.resolveBoard(fromRef)
+	if err != nil {
+		return Ticket{}, err
+	}
+	toID, err := s.resolveBoard(toRef)
+	if err != nil {
+		return Ticket{}, err
+	}
+	moved, err := s.moveTicketToBoard(fromID, id, toID)
+	if err != nil {
+		return Ticket{}, err
+	}
+	drafts, err := s.readDrafts()
+	if err != nil {
+		return moved, nil // the ticket has moved; leave the drafts as they are
+	}
+	for _, kind := range []string{"edit", "comment"} {
+		if draft, ok := drafts[draftKey(kind, fromID, id)]; ok {
+			drafts[draftKey(kind, toID, moved.ID)] = draft
+			delete(drafts, draftKey(kind, fromID, id))
+		}
+	}
+	_ = writeJSONAtomic(s.draftsPath(), drafts, false)
+	return moved, nil
+}
+
+// moveTicketToBoard moves a ticket without touching drafts. Callers hold s.mu.
+func (s *Store) moveTicketToBoard(fromID string, id int64, toRef string) (Ticket, error) {
 	toID, err := s.resolveBoard(toRef)
 	if err != nil {
 		return Ticket{}, err
@@ -1054,8 +1113,6 @@ func (s *Store) MoveTicketToBoard(fromRef string, id int64, toRef string) (Ticke
 		return Ticket{}, err
 	}
 
-	_ = s.deleteDraft(draftKey("edit", fromID, id))
-	_ = s.deleteDraft(draftKey("comment", fromID, id))
 	return moved, nil
 }
 

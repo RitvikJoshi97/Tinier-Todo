@@ -1,4 +1,5 @@
 import React, { RefObject } from "react";
+import logo from "../assets/logo.svg";
 import { BoardSwitcher, Board } from "../boards/Boards";
 import { HelpIcon, MicIcon, MoonIcon, PlusIcon, SearchIcon, SunIcon } from "../icons";
 import { Filters } from "../lib/search";
@@ -36,11 +37,7 @@ export function Header(props: Props) {
   return (
     <header className="header">
       <div className="header-left">
-        <div className="app-mark" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
+        <img className="app-mark" src={logo} alt="" width={26} height={26} />
         <h1>Tinier Todo</h1>
         {props.boards.length > 0 && (
           <>
